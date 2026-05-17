@@ -1,0 +1,16 @@
+{% extends 'tenant_admin/base.html' %}
+{% block page_title %}Settings{% endblock %}
+{% block page_subtitle %}Payments and commission{% endblock %}
+{% block content %}
+<form method="post" class="max-w-xl space-y-4 bg-slate-900 border border-slate-800 rounded-xl p-6">
+    {% csrf_token %}
+    {% for field in form %}
+    <div>
+        <label class="block text-sm text-slate-400 mb-1">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<p class="text-xs text-slate-500 mt-1">{{ field.help_text }}</p>{% endif %}
+    </div>
+    {% endfor %}
+    <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm rounded-lg">Save</button>
+</form>
+{% endblock %}

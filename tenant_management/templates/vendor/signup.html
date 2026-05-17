@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Vendor — BizApp Central</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'ds.css' %}">
+    <style>
+        /* Apply ds-input to Django-rendered form fields */
+        input[type=text], input[type=email], input[type=tel], input[type=number] {
+            width:100%; background:var(--bg-input); border:1.5px solid transparent;
+            border-radius:0.75rem; padding:0.8rem 1.1rem; color:var(--text-dark);
+            font-size:0.95rem; outline:none; transition:border-color 0.2s, box-shadow 0.2s;
+        }
+        input[type=text]:focus, input[type=email]:focus, input[type=tel]:focus {
+            border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,212,232,0.15);
+        }
+        .section-divider { border-top:1px solid var(--border); padding-top:1.25rem; margin-top:0.5rem; }
+    </style>
+</head>
+<body class="ds-page-glow flex flex-col items-center justify-center min-h-screen p-6">
+
+    <div class="w-full max-w-xl">
+        <div class="text-center mb-6">
+            <span class="ds-badge mx-auto mb-4" style="display:inline-flex;">Vendor Portal</span>
+            <h1 class="text-3xl font-black mt-4" style="color:var(--text-primary);">
+                Start Selling on <span style="color:var(--cyan);">BizApp</span>
+            </h1>
+            <p class="text-sm mt-1" style="color:var(--text-secondary);">Create your vendor account and publish your software.</p>
+        </div>
+
+        <div class="ds-card p-8 shadow-2xl" style="box-shadow:0 0 60px rgba(0,212,232,0.06);">
+            {% if messages %}
+            <div class="mb-5 space-y-2">
+                {% for message in messages %}
+                <div class="px-4 py-3 rounded-xl text-sm
+                    {% if message.tags == 'error' %}
+                    " style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;">
+                    {% else %}
+                    " style="background:var(--cyan-dim);border:1px solid var(--cyan);color:var(--cyan);">
+                    {% endif %}
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="post" class="space-y-5">
+                {% csrf_token %}
+
+                <!-- Credentials -->
+                <div>
+                    <p class="ds-label mb-3">Account Credentials</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="ds-label">Email Address</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}<p class="text-xs mt-1" style="color:#fca5a5;">{{ form.email.errors.0 }}</p>{% endif %}
+                        </div>
+                        <div>
+                            <label class="ds-label">Password</label>
+                            <input type="password" name="password" class="ds-input" placeholder="Create a strong password" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Info -->
+                <div class="section-divider">
+                    <p class="ds-label mb-3">Business Information</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="ds-label">Business Name</label>
+                            {{ form.business_name }}
+                            {% if form.business_name.errors %}<p class="text-xs mt-1" style="color:#fca5a5;">{{ form.business_name.errors.0 }}</p>{% endif %}
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="ds-label">Phone Number</label>
+                                {{ form.phone_number }}
+                            </div>
+                            <div>
+                                <label class="ds-label">M-Pesa Paybill <span style="color:var(--text-muted);">(optional)</span></label>
+                                {{ form.mpesa_paybill }}
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="ds-label">Reg. Number <span style="color:var(--text-muted);">(optional)</span></label>
+                                {{ form.registration_number }}
+                            </div>
+                            <div>
+                                <label class="ds-label">KRA PIN <span style="color:var(--text-muted);">(optional)</span></label>
+                                {{ form.tax_id }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="ds-btn-cyan mt-2">Create Vendor Account</button>
+            </form>
+
+            <p class="text-center text-xs mt-6" style="color:var(--text-muted);">
+                Already have an account?
+                <a href="{% url 'vendor:login' %}" style="color:var(--cyan);" class="font-bold hover:underline">Log in here</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

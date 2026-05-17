@@ -1,0 +1,79 @@
+{% extends 'super_admin/base.html' %}
+
+{% block title %}{{ tenant.name }}{% endblock %}
+{% block page_title %}{{ tenant.name }}{% endblock %}
+{% block page_subtitle %}{{ tenant.full_url }}{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 space-y-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+            <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-4">Configuration</h2>
+            <dl class="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                    <dt class="text-slate-500">Subdomain</dt>
+                    <dd class="text-white font-medium">{{ tenant.subdomain }}.bizapp.com</dd>
+                </div>
+                <div>
+                    <dt class="text-slate-500">Status</dt>
+                    <dd class="text-white font-medium">{{ tenant.status_label }}</dd>
+                </div>
+                <div>
+                    <dt class="text-slate-500">Currency</dt>
+                    <dd class="text-white font-medium">{{ tenant.currency }} ({{ tenant.currency_symbol }})</dd>
+                </div>
+                <div>
+                    <dt class="text-slate-500">Timezone</dt>
+                    <dd class="text-white font-medium">{{ tenant.timezone }}</dd>
+                </div>
+                <div>
+                    <dt class="text-slate-500">Platform commission</dt>
+                    <dd class="text-white font-medium">{{ tenant.platform_commission }}%</dd>
+                </div>
+                <div>
+                    <dt class="text-slate-500">Payment methods</dt>
+                    <dd class="text-white font-medium">
+                        {% if tenant.payment_methods %}
+                            {{ tenant.payment_methods|join:", " }}
+                        {% else %}
+                            Not configured
+                        {% endif %}
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+
+    <div class="space-y-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+            <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-4">Actions</h2>
+            <form method="post" class="space-y-3">
+                {% csrf_token %}
+                {% if not tenant.is_approved %}
+                <button name="action" value="approve" type="submit"
+                        class="w-full px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm rounded-lg">
+                    Approve marketplace
+                </button>
+                {% endif %}
+                <button name="action" value="toggle_active" type="submit"
+                        class="w-full px-4 py-2 border border-slate-600 text-slate-200 text-sm rounded-lg hover:bg-slate-800">
+                    {% if tenant.is_active %}Deactivate{% else %}Activate{% endif %} tenant
+                </button>
+            </form>
+        </div>
+        {% if tenant.is_approved and tenant.is_active %}
+        <a href="{% url 'tenant_admin:dashboard' subdomain=tenant.subdomain %}"
+           class="block w-full text-center px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm rounded-lg">
+            Open tenant admin
+        </a>
+        <a href="{% url 'tenant_marketplace:home' subdomain=tenant.subdomain %}"
+           class="block text-center text-sm text-indigo-400 hover:text-indigo-300 mt-2">
+            View storefront
+        </a>
+        {% endif %}
+        <a href="{% url 'super_admin:dashboard' %}" class="block text-center text-sm text-slate-500 hover:text-slate-300 mt-4">
+            ← Back to dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

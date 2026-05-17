@@ -1,0 +1,34 @@
+{% extends 'super_admin/base.html' %}
+
+{% block title %}Approve application{% endblock %}
+{% block page_title %}Approve marketplace{% endblock %}
+{% block page_subtitle %}{{ signup.marketplace_name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-xl">
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 mb-6 text-sm text-slate-300 space-y-2">
+        <p><span class="text-slate-500">URL:</span> {{ signup.subdomain }}.bizapp.com</p>
+        <p><span class="text-slate-500">Admin:</span> {{ signup.admin_name }} ({{ signup.admin_email }})</p>
+        <p><span class="text-slate-500">Country:</span> {{ signup.country }} · {{ signup.currency }}</p>
+        <p><span class="text-slate-500">Commission:</span> {{ signup.preferred_commission }}%</p>
+    </div>
+
+    <p class="text-sm text-slate-400 mb-6">
+        Approving will create the tenant, a tenant admin account
+        (<code class="text-indigo-300">tenant_admin_{{ signup.subdomain }}</code>),
+        and email credentials to the applicant.
+    </p>
+
+    <form method="post" class="flex gap-3">
+        {% csrf_token %}
+        <button type="submit"
+                class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium rounded-lg">
+            Confirm approval
+        </button>
+        <a href="{% url 'super_admin:pending_approvals' %}"
+           class="px-5 py-2.5 border border-slate-700 text-slate-300 text-sm rounded-lg hover:bg-slate-800">
+            Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'super_admin/base.html' %}
+{% block page_title %}Vendors{% endblock %}
+{% block content %}
+<div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-slate-800/50 text-slate-400 text-left">
+            <tr>
+                <th class="px-6 py-4 font-semibold">Business Name</th>
+                <th class="px-6 py-4 font-semibold">Admin</th>
+                <th class="px-6 py-4 font-semibold">Earnings</th>
+                <th class="px-6 py-4 font-semibold">Status</th>
+                <th class="px-6 py-4 font-semibold"></th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800">
+            {% for vendor in vendors %}
+            <tr class="hover:bg-slate-800/30 transition-colors">
+                <td class="px-6 py-4">
+                    <p class="text-white font-semibold">{{ vendor.business_name }}</p>
+                    <p class="text-xs text-slate-500">{{ vendor.email }}</p>
+                </td>
+                <td class="px-6 py-4 text-slate-400">{{ vendor.user.username }}</td>
+                <td class="px-6 py-4">
+                    <p class="text-white font-medium">KES {{ vendor.total_earned }}</p>
+                </td>
+                <td class="px-6 py-4">
+                    {% if vendor.is_approved %}
+                        <span class="px-2 py-0.5 rounded-full text-xs bg-emerald-900/50 text-emerald-300 border border-emerald-800">Approved</span>
+                    {% else %}
+                        <span class="px-2 py-0.5 rounded-full text-xs bg-amber-900/50 text-amber-300 border border-amber-800">Pending</span>
+                    {% endif %}
+                </td>
+                <td class="px-6 py-4 text-right">
+                    <a href="{% url 'super_admin:vendor_detail' vendor.id %}" class="text-indigo-400 hover:text-indigo-300 font-medium">Manage</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="px-6 py-12 text-center text-slate-500 italic">No vendors found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

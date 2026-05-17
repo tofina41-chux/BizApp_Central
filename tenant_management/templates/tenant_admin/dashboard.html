@@ -1,0 +1,45 @@
+{% extends 'tenant_admin/base.html' %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Manage your marketplace{% endblock %}
+{% block content %}
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-xs text-slate-500 uppercase">Vendors</p>
+        <p class="text-2xl font-bold text-white">{{ total_vendors }}</p>
+        <p class="text-xs text-amber-400 mt-1">{{ pending_vendors }} pending</p>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-xs text-slate-500 uppercase">Apps</p>
+        <p class="text-2xl font-bold text-white">{{ total_apps }}</p>
+        <p class="text-xs text-amber-400 mt-1">{{ pending_apps }} pending approval</p>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-xs text-slate-500 uppercase">Live listings</p>
+        <p class="text-2xl font-bold text-emerald-400">{{ live_apps }}</p>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-xs text-slate-500 uppercase">Categories</p>
+        <p class="text-2xl font-bold text-white">{{ categories_count }}</p>
+    </div>
+</div>
+<div class="grid lg:grid-cols-2 gap-6">
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <h2 class="font-semibold mb-3">Recent vendors</h2>
+        {% for v in recent_vendors %}
+        <div class="flex justify-between text-sm py-2 border-b border-slate-800 last:border-0">
+            <span>{{ v.business_name }}</span>
+            {% if v.is_approved %}<span class="text-emerald-400">Approved</span>{% else %}<span class="text-amber-400">Pending</span>{% endif %}
+        </div>
+        {% empty %}<p class="text-slate-500 text-sm">No vendors yet.</p>{% endfor %}
+    </div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <h2 class="font-semibold mb-3">Recent apps</h2>
+        {% for a in recent_apps %}
+        <div class="flex justify-between text-sm py-2 border-b border-slate-800 last:border-0">
+            <span>{{ a.name }}</span>
+            {% if a.is_approved and a.is_active %}<span class="text-emerald-400">Live</span>{% else %}<span class="text-amber-400">Pending</span>{% endif %}
+        </div>
+        {% empty %}<p class="text-slate-500 text-sm">No apps yet.</p>{% endfor %}
+    </div>
+</div>
+{% endblock %}

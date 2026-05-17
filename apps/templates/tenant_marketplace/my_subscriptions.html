@@ -1,0 +1,23 @@
+{% extends 'tenant_marketplace/base.html' %}
+{% block title %}My subscriptions{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-10">
+    <h1 class="text-2xl font-bold mb-6">My subscriptions</h1>
+    <div class="space-y-4">
+        {% for sub in subscriptions %}
+        <div class="bg-white border rounded-xl p-5 flex justify-between items-start gap-4">
+            <div>
+                <h3 class="font-semibold">{{ sub.app.name }}</h3>
+                <p class="text-sm text-slate-500 capitalize">{{ sub.status }}{% if sub.is_trial_active %} · {{ sub.days_left_in_trial }} days left in trial{% endif %}</p>
+                <p class="text-sm mt-1">{{ sub.price_per_month|floatformat:0 }} {{ tenant.currency_symbol }}/mo</p>
+            </div>
+            {% if sub.app.web_app_url and sub.status in 'trial,active' %}
+            <a href="{{ sub.app.web_app_url }}" class="shrink-0 px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg">Open</a>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p class="text-slate-500">No subscriptions yet. <a href="{% url 'tenant_marketplace:home' subdomain=subdomain %}" class="text-indigo-600">Browse apps</a></p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

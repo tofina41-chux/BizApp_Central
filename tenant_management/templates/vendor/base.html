@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Vendor Dashboard — BizApp Central{% endblock %}</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'ds.css' %}">
+    <style>
+        body { background:var(--bg-page); color:var(--text-primary); display:flex; min-height:100vh; }
+        aside { width:240px; background:var(--bg-card); border-right:1px solid var(--border); display:flex; flex-direction:column; position:sticky; top:0; height:100vh; flex-shrink:0; }
+        .main-wrap { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+        header { background:rgba(13,21,38,0.8); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); height:56px; display:flex; align-items:center; padding:0 2rem; position:sticky; top:0; z-index:40; }
+        main { padding:2rem; flex:1; overflow-y:auto; }
+        .stat-card { background:var(--bg-card); border:1px solid var(--border); border-radius:1rem; padding:1.5rem; }
+        .stat-card:hover { border-color:var(--cyan); }
+        table { width:100%; border-collapse:collapse; }
+        th { font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); padding:0.75rem 1.25rem; text-align:left; background:var(--bg-card-2); }
+        td { padding:1rem 1.25rem; border-top:1px solid var(--border-dim); font-size:0.875rem; color:var(--text-secondary); }
+        tr:hover td { background:rgba(0,212,232,0.03); }
+    </style>
+</head>
+<body>
+    <aside>
+        <div style="padding:1.25rem 1.5rem; border-bottom:1px solid var(--border);">
+            <span class="ds-badge" style="font-size:0.6rem;">Vendor Portal</span>
+            <p class="font-black mt-2" style="color:var(--text-primary);font-size:1rem;">
+                BizApp <span style="color:var(--cyan);">Central</span>
+            </p>
+        </div>
+
+        <nav style="flex:1; padding:1rem 0.75rem; display:flex; flex-direction:column; gap:2px;">
+            <a href="{% url 'vendor:dashboard' %}" class="ds-nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="fas fa-chart-pie fa-fw"></i> Dashboard
+            </a>
+            <a href="{% url 'vendor:app_list' %}" class="ds-nav-link {% if request.resolver_match.url_name == 'app_list' %}active{% endif %}">
+                <i class="fas fa-mobile-alt fa-fw"></i> My Apps
+            </a>
+            <a href="{% url 'vendor:app_submit' %}" class="ds-nav-link {% if request.resolver_match.url_name == 'app_submit' %}active{% endif %}">
+                <i class="fas fa-plus-circle fa-fw"></i> Submit App
+            </a>
+            <a href="{% url 'vendor:customers' %}" class="ds-nav-link {% if request.resolver_match.url_name == 'customers' %}active{% endif %}">
+                <i class="fas fa-users fa-fw"></i> Customers
+            </a>
+
+            <div style="margin-top:auto; padding-top:1rem; border-top:1px solid var(--border-dim);">
+                <a href="{% url 'marketplace:home' %}" target="_blank" class="ds-nav-link" style="font-size:0.75rem;">
+                    <i class="fas fa-external-link-alt fa-fw"></i> View Marketplace
+                </a>
+            </div>
+        </nav>
+
+        <div style="padding:1rem 1.25rem; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+            <div>
+                <p style="font-size:0.7rem; color:var(--text-muted); margin-bottom:0.2rem;">Signed in as</p>
+                <p style="font-size:0.875rem; font-weight:600; color:var(--cyan);">{{ vendor.business_name|default:user.username }}</p>
+            </div>
+            <a href="{% url 'vendor:logout' %}" title="Sign out"
+               style="font-size:0.85rem; color:var(--text-muted); transition:color 0.15s;"
+               onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--text-muted)'">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+    </aside>
+
+    <div class="main-wrap">
+        <header>
+            <h1 style="font-size:1rem; font-weight:700; color:var(--text-primary);">{% block page_title %}Dashboard{% endblock %}</h1>
+        </header>
+
+        <main>
+            {% if messages %}
+            <div style="margin-bottom:1.5rem; display:flex; flex-direction:column; gap:0.5rem;">
+                {% for message in messages %}
+                <div style="padding:0.75rem 1rem; border-radius:0.6rem; font-size:0.875rem; background:var(--cyan-dim); border:1px solid var(--cyan); color:var(--cyan);">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

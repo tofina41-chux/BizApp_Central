@@ -1,0 +1,10 @@
+{% extends 'tenant_marketplace/base.html' %}
+{% block content %}
+<div class="max-w-lg mx-auto px-4 py-20 text-center">
+    <div class="bg-white border rounded-xl p-10">
+        <h1 class="text-2xl font-bold mb-2">Thank you</h1>
+        <p class="text-slate-600">We'll notify you when your application is reviewed.</p>
+        <a href="{% url 'tenant_marketplace:home' subdomain=subdomain %}" class="inline-block mt-6 text-indigo-600 font-medium">Back to marketplace</a>
+    </div>
+</div>
+{% endblock %}

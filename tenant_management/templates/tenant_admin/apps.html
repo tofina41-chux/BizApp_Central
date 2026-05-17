@@ -1,0 +1,37 @@
+{% extends 'tenant_admin/base.html' %}
+{% block page_title %}Apps{% endblock %}
+{% block content %}
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <div class="flex gap-2 text-sm">
+        <a href="?status=all" class="px-3 py-1 rounded {% if status == 'all' %}bg-emerald-600 text-white{% else %}bg-slate-800{% endif %}">All</a>
+        <a href="?status=pending" class="px-3 py-1 rounded {% if status == 'pending' %}bg-amber-600 text-white{% else %}bg-slate-800{% endif %}">Pending</a>
+        <a href="?status=live" class="px-3 py-1 rounded {% if status == 'live' %}bg-emerald-600 text-white{% else %}bg-slate-800{% endif %}">Live</a>
+    </div>
+    <a href="{% url 'tenant_admin:add_app' subdomain=subdomain %}" class="px-4 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-500 transition-colors">
+        + Add New App
+    </a>
+</div>
+<div class="space-y-3">
+{% for app in apps %}
+<div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+    <div class="flex flex-col sm:flex-row sm:justify-between gap-3">
+        <div>
+            <h3 class="font-semibold">{{ app.name }}</h3>
+            <p class="text-sm text-slate-400">{{ app.display_vendor_name }} · {{ app.category.name }}</p>
+            <p class="text-sm mt-1">{{ app.display_price }} · customer pays incl. {{ tenant.platform_commission }}% fee</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            {% if not app.is_approved %}
+            <form method="post">{% csrf_token %}<input type="hidden" name="app_id" value="{{ app.id }}"><input type="hidden" name="action" value="approve"><button class="px-3 py-1.5 bg-emerald-600 text-white text-sm rounded-lg">Approve & publish</button></form>
+            <form method="post">{% csrf_token %}<input type="hidden" name="app_id" value="{{ app.id }}"><input type="hidden" name="action" value="reject"><button class="px-3 py-1.5 bg-red-900/60 text-red-200 text-sm rounded-lg">Reject</button></form>
+            {% else %}
+            <form method="post">{% csrf_token %}<input type="hidden" name="app_id" value="{{ app.id }}"><input type="hidden" name="action" value="toggle_featured"><button class="px-3 py-1.5 border border-slate-600 text-sm rounded-lg">{% if app.is_featured %}Unfeature{% else %}Feature{% endif %}</button></form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% empty %}
+<p class="text-slate-500">No apps yet.</p>
+{% endfor %}
+</div>
+{% endblock %}

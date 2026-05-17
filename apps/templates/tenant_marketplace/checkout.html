@@ -1,0 +1,22 @@
+{% extends 'tenant_marketplace/base.html' %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto px-4 py-10">
+    <h1 class="text-2xl font-bold mb-6">Checkout</h1>
+    <form method="post" class="bg-white border rounded-xl p-6 space-y-4">
+        {% csrf_token %}
+        <p class="text-2xl font-bold">{{ total|floatformat:0 }} {{ tenant.currency_symbol }}</p>
+        <p class="text-sm text-slate-500">{{ cart_items|length }} item(s) · MVP simulates instant payment</p>
+        <div>
+            <label class="block text-sm font-medium mb-2">Payment method</label>
+            <select name="payment_method" class="w-full border rounded-lg px-3 py-2">
+                {% if 'mpesa' in tenant.payment_methods or not tenant.payment_methods %}<option value="mpesa">M-Pesa</option>{% endif %}
+                <option value="card">Card (Stripe — coming soon)</option>
+            </select>
+        </div>
+        <button type="submit" class="w-full py-3 bg-indigo-600 text-white font-medium rounded-xl hover:bg-indigo-500">
+            Pay now
+        </button>
+    </form>
+</div>
+{% endblock %}

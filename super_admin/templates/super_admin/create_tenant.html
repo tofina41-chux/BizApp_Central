@@ -1,0 +1,45 @@
+{% extends 'super_admin/base.html' %}
+
+{% block title %}Create tenant{% endblock %}
+{% block page_title %}Create marketplace tenant{% endblock %}
+{% block page_subtitle %}New regional instance on {{ platform.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl">
+    <form method="post" class="space-y-6 bg-slate-900 border border-slate-800 rounded-xl p-8">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="text-red-400 text-sm">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% for field in form %}
+        <div>
+            <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-slate-300 mb-1">
+                {{ field.label }}
+            </label>
+            {{ field }}
+            {% if field.help_text %}
+            <p class="mt-1 text-xs text-slate-500">{{ field.help_text }}</p>
+            {% endif %}
+            {% if field.errors %}
+            <p class="mt-1 text-xs text-red-400">{{ field.errors.0 }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <p class="text-xs text-slate-500">Super admin auto-approves new tenants. Tenant admin assignment is Step 2.</p>
+
+        <div class="flex gap-3 pt-2">
+            <button type="submit"
+                    class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium rounded-lg">
+                Create tenant
+            </button>
+            <a href="{% url 'super_admin:dashboard' %}"
+               class="px-5 py-2.5 border border-slate-700 text-slate-300 text-sm rounded-lg hover:bg-slate-800">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

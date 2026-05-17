@@ -1,0 +1,78 @@
+{% extends 'super_admin/base.html' %}
+{% block page_title %}Platform Overview{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+    <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Total Vendors</p>
+        <h3 class="text-3xl font-bold">{{ total_vendors }}</h3>
+        <p class="text-xs text-amber-400 mt-2">{{ pending_vendors }} pending approval</p>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Total Apps</p>
+        <h3 class="text-3xl font-bold">{{ total_apps }}</h3>
+        <p class="text-xs text-indigo-400 mt-2">{{ pending_apps }} new submissions</p>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Platform Revenue</p>
+        <h3 class="text-3xl font-bold text-emerald-400">KES {{ platform_revenue|floatformat:0 }}</h3>
+        <p class="text-xs text-slate-500 mt-2">{{ total_purchases }} purchase{{ total_purchases|pluralize }} · {{ total_sales|floatformat:0 }} total volume</p>
+    </div>
+    <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Global Commission</p>
+        <h3 class="text-3xl font-bold text-indigo-400">{{ platform.global_commission_default }}%</h3>
+        <p class="text-xs text-slate-500 mt-2">Applied to all apps</p>
+    </div>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-8">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center">
+            <h4 class="font-bold">Recent Vendors</h4>
+            <a href="{% url 'super_admin:vendor_list' %}" class="text-xs text-indigo-400 hover:underline">View all</a>
+        </div>
+        <div class="p-6">
+            {% if total_vendors == 0 %}
+                <p class="text-slate-500 text-sm italic text-center py-4">No vendors registered yet.</p>
+            {% else %}
+                <!-- Vendor table/list would go here -->
+                <p class="text-slate-400 text-sm">Summary: {{ total_vendors }} vendors on the platform.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center">
+            <h4 class="font-bold">Recent Transactions</h4>
+            <span class="text-xs text-slate-500">{{ total_purchases }} total</span>
+        </div>
+        <div class="p-0">
+            {% if recent_purchases %}
+            <table style="width:100%; border-collapse:collapse;">
+                <thead>
+                    <tr style="font-size:0.6rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); background:var(--bg-card-2);">
+                        <th style="padding:0.6rem 1rem; text-align:left;">App</th>
+                        <th style="padding:0.6rem 1rem; text-align:left;">Customer</th>
+                        <th style="padding:0.6rem 1rem; text-align:right;">Platform</th>
+                        <th style="padding:0.6rem 1rem; text-align:right;">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in recent_purchases %}
+                    <tr style="border-top:1px solid rgba(100,116,139,0.15); font-size:0.8rem;">
+                        <td style="padding:0.8rem 1rem; color:var(--text-primary); font-weight:600;">{{ p.app.name }}</td>
+                        <td style="padding:0.8rem 1rem; color:var(--text-secondary);">{{ p.customer.user.email }}</td>
+                        <td style="padding:0.8rem 1rem; text-align:right; color:var(--green); font-weight:700;">KES {{ p.platform_earned|floatformat:0 }}</td>
+                        <td style="padding:0.8rem 1rem; text-align:right; color:var(--text-muted); font-size:0.7rem;">{{ p.created_at|date:"d M" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="text-center py-8">
+                <p class="text-slate-500 text-sm italic">No transactions yet.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

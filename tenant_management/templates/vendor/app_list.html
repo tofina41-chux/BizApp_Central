@@ -1,0 +1,54 @@
+{% extends 'vendor/base.html' %}
+{% block page_title %}My Apps{% endblock %}
+{% block content %}
+<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2rem;">
+    <div>
+        <h1 style="font-size:1.5rem; font-weight:900;">My Software Applications</h1>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">{{ apps.count }} app{{ apps.count|pluralize }} total</p>
+    </div>
+    <a href="{% url 'vendor:app_submit' %}" class="ds-btn-cyan" style="width:auto; padding:0.55rem 1.25rem; font-size:0.85rem;">
+        + Submit New App
+    </a>
+</div>
+
+{% if apps %}
+<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.25rem;">
+    {% for app in apps %}
+    <div class="app-card" style="background:var(--bg-card); border:1px solid var(--border); border-radius:1rem; padding:1.5rem; transition:border-color 0.2s, transform 0.2s;" onmouseover="this.style.borderColor='var(--cyan)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='';this.style.transform=''">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.25rem;">
+            <div style="width:48px; height:48px; background:var(--bg-card-2); border-radius:0.75rem; display:flex; align-items:center; justify-content:center; font-size:1.5rem;">
+                {{ app.app_type_icon }}
+            </div>
+            {% if app.is_approved %}
+                <span style="padding:0.2rem 0.65rem; border-radius:999px; font-size:0.65rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; background:rgba(16,185,129,0.12); color:#10b981; border:1px solid rgba(16,185,129,0.3);">Approved</span>
+            {% else %}
+                <span style="padding:0.2rem 0.65rem; border-radius:999px; font-size:0.65rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; background:rgba(245,158,11,0.12); color:#f59e0b; border:1px solid rgba(245,158,11,0.3);">Pending Review</span>
+            {% endif %}
+        </div>
+
+        <h3 style="font-size:1rem; font-weight:800; color:var(--text-primary); margin-bottom:0.35rem;">{{ app.name }}</h3>
+        <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5; margin-bottom:1.25rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">{{ app.short_description }}</p>
+
+        <div style="display:flex; justify-content:space-between; padding-top:1rem; border-top:1px solid var(--border-dim);">
+            <div>
+                <p style="font-size:0.65rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.2rem;">Pricing</p>
+                <p style="font-size:0.9rem; font-weight:700; color:var(--text-primary);">KES {{ app.vendor_price }} <span style="font-size:0.7rem; font-weight:400; color:var(--text-muted);">/ month</span></p>
+            </div>
+            <div style="text-align:right;">
+                <p style="font-size:0.65rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.2rem;">Sales</p>
+                <p style="font-size:0.9rem; font-weight:700; color:var(--text-primary);">{{ app.total_sales }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% else %}
+<div style="background:var(--bg-card); border:1px dashed var(--border); border-radius:1rem; padding:5rem 2rem; text-align:center;">
+    <div style="font-size:3rem; margin-bottom:1rem;">📦</div>
+    <h2 style="font-size:1.25rem; font-weight:800; margin-bottom:0.5rem;">No apps submitted yet</h2>
+    <p style="font-size:0.875rem; color:var(--text-muted); margin-bottom:1.5rem;">Start selling your software on BizApp Marketplace today.</p>
+    <a href="{% url 'vendor:app_submit' %}" class="ds-btn-cyan" style="width:auto; display:inline-block; padding:0.65rem 1.5rem;">Submit Your First App</a>
+</div>
+{% endif %}
+{% endblock %}

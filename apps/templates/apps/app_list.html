@@ -1,63 +1,80 @@
 {% extends 'apps/base.html' %}
-
-{% block title %}Explore Apps - BizApp Central{% endblock %}
-
+{% block title %}Browse All Apps — BizApp Central{% endblock %}
 {% block content %}
-<div class="max-w-6xl mx-auto px-4 py-10">
-    <div class="mb-10 text-center sm:text-left">
-        <h1 class="text-3xl font-extrabold text-slate-900">Marketplace</h1>
-        <p class="text-slate-500 mt-1">Filter by operational function or locate specialized tooling setups.</p>
+
+<div style="max-width:1280px; margin:0 auto; padding:3rem 1.5rem;">
+    <div style="margin-bottom:2.5rem;">
+        <h1 style="font-size:1.75rem; font-weight:900; color:var(--heading);">Software Marketplace</h1>
+        <p style="font-size:0.9rem; color:var(--subheading); margin-top:0.35rem;">Discover tools built by experts to accelerate your business.</p>
     </div>
 
-    <!-- 8. Search Implementation Interface Section -->
-    <div class="mb-8 max-w-md mx-auto sm:mx-0">
-        <form method="GET" action="{% url 'apps:app_list' %}" class="flex gap-2">
-            <input type="text" name="q" value="{{ search_query }}" placeholder="Search apps or keywords..." 
-                   class="w-full px-4 py-2 text-sm border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white">
-            <button type="submit" class="bg-slate-900 text-white px-4 py-2 text-sm font-medium rounded-lg hover:bg-slate-800 transition">
-                Search
-            </button>
-        </form>
-    </div>
+    <div style="display:grid; grid-template-columns:200px 1fr; gap:2.5rem; align-items:start;">
 
-    <!-- 8. Category Filter Menu Rails Navigation Horizontal List -->
-    <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-200 pb-6">
-        <a href="{% url 'apps:app_list' %}" class="px-4 py-1.5 rounded-full text-xs font-medium transition {% if not category %}bg-indigo-600 text-white{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
-            All Software Modules
-        </a>
-        {% for cat in categories %}
-        <a href="{% url 'apps:apps_by_category' cat.slug %}" class="px-4 py-1.5 rounded-full text-xs font-medium transition {% if category.slug == cat.slug %}bg-indigo-600 text-white{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
-            {{ cat.icon }} {{ cat.name }}
-        </a>
-        {% endfor %}
-    </div>
-
-    <!-- Render List Container -->
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {% for app in apps %}
-        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs flex flex-col justify-between">
-            <div>
-                <div class="flex justify-between items-center mb-3">
-                    <span class="text-xs font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded-sm">
-                        {{ app.category.name }}
-                    </span>
-                    <p class="text-sm font-bold text-slate-900">{{ app.price_kes }} KES/mo</p>
+        <!-- Sidebar -->
+        <aside>
+            <div style="margin-bottom:2rem;">
+                <p style="font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.75rem;">Categories</p>
+                <div style="display:flex; flex-direction:column; gap:2px;">
+                    <a href="{% url 'marketplace:app_list' %}"
+                       style="display:block; padding:0.5rem 0.75rem; border-radius:0.5rem; font-size:0.875rem; text-decoration:none; font-weight:{% if not current_category %}700{% else %}400{% endif %}; background:{% if not current_category %}var(--filter-active-bg){% else %}transparent{% endif %}; color:{% if not current_category %}var(--filter-active-color){% else %}var(--text-secondary){% endif %}; transition:background 0.15s, color 0.15s;"
+                       {% if not current_category %}{% else %}onmouseover="this.style.background='var(--filter-hover-bg)'" onmouseout="this.style.background='transparent'"{% endif %}>
+                        All Software
+                    </a>
+                    {% for cat in categories %}
+                    <a href="?category={{ cat.slug }}"
+                       style="display:block; padding:0.5rem 0.75rem; border-radius:0.5rem; font-size:0.875rem; text-decoration:none; font-weight:{% if current_category == cat.slug %}700{% else %}400{% endif %}; background:{% if current_category == cat.slug %}var(--filter-active-bg){% else %}transparent{% endif %}; color:{% if current_category == cat.slug %}var(--filter-active-color){% else %}var(--text-secondary){% endif %}; transition:background 0.15s, color 0.15s;"
+                       {% if current_category != cat.slug %}onmouseover="this.style.background='var(--filter-hover-bg)'" onmouseout="this.style.background='transparent'"{% endif %}>
+                        {{ cat.icon }} {{ cat.name }}
+                    </a>
+                    {% endfor %}
                 </div>
-                <h2 class="text-lg font-bold text-slate-900">{{ app.name }}</h2>
-                <p class="text-slate-600 text-sm mt-2 line-clamp-2">{{ app.short_description }}</p>
             </div>
-            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between items-center text-xs">
-                <span class="text-slate-400">Vendor: {{ app.vendor_name }}</span>
-                <a href="{% url 'apps:app_detail' app.slug %}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
-                    Explore Details &rarr;
-                </a>
+
+            <div>
+                <p style="font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.75rem;">App Type</p>
+                <div style="display:flex; flex-direction:column; gap:0.5rem;">
+                    {% for val, label in app_types %}
+                    <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.875rem; color:var(--text-secondary); cursor:pointer;">
+                        <input type="checkbox" style="accent-color:var(--cyan); width:0.9rem; height:0.9rem;"> {{ label }}
+                    </label>
+                    {% endfor %}
+                </div>
             </div>
+        </aside>
+
+        <!-- App grid -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.25rem;">
+            {% for app in apps %}
+            <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:1rem; overflow:hidden; display:flex; flex-direction:column; transition:border-color 0.2s, transform 0.2s;"
+                 onmouseover="this.style.borderColor='var(--cyan)';this.style.transform='translateY(-2px)'"
+                 onmouseout="this.style.borderColor='var(--card-border)';this.style.transform='none'">
+                <div style="padding:1.25rem; flex:1;">
+                    <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:1rem;">
+                        <div style="width:40px; height:40px; background:var(--bg-card-2); border-radius:0.6rem; display:flex; align-items:center; justify-content:center; font-size:1.25rem;">
+                            {{ app.app_type_icon }}
+                        </div>
+                        <span style="font-size:0.65rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted);">
+                            {{ app.category.name }}
+                        </span>
+                    </div>
+                    <h3 style="font-size:0.95rem; font-weight:800; color:var(--card-text); margin-bottom:0.35rem;">{{ app.name }}</h3>
+                    <p style="font-size:0.78rem; color:var(--card-subtext); line-height:1.5; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">{{ app.short_description }}</p>
+                </div>
+                <div style="padding:0.875rem 1.25rem; background:var(--bg-card-2); border-top:1px solid var(--border-dim); display:flex; align-items:center; justify-content:space-between;">
+                    <p style="font-size:0.875rem; font-weight:800; color:var(--card-text);">KES {{ app.customer_price|floatformat:0 }}</p>
+                    <a href="{% url 'marketplace:app_detail' app.slug %}"
+                       style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--cyan); text-decoration:none;">
+                        Details <i class="fas fa-chevron-right" style="font-size:0.6rem;"></i>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div style="grid-column:1/-1; text-align:center; padding:4rem; color:var(--text-muted); font-style:italic;">
+                No apps found in this category.
+            </div>
+            {% endfor %}
         </div>
-        {% empty %}
-        <div class="col-span-full py-16 text-center text-slate-400 text-sm border border-dashed border-slate-200 rounded-xl bg-white">
-            No specialized software modules found matching the criteria requested.
-        </div>
-        {% endfor %}
     </div>
 </div>
+
 {% endblock %}

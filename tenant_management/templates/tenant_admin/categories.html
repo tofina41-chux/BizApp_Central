@@ -1,0 +1,33 @@
+{% extends 'tenant_admin/base.html' %}
+{% block page_title %}Categories{% endblock %}
+{% block content %}
+<div class="grid lg:grid-cols-2 gap-8">
+    <form method="post" class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="create">
+        <h2 class="font-semibold mb-2">Add category</h2>
+        {% for field in form %}
+        <div><label class="text-xs text-slate-400">{{ field.label }}</label>{{ field }}</div>
+        {% endfor %}
+        <button type="submit" class="px-4 py-2 bg-emerald-600 text-white text-sm rounded-lg">Create</button>
+    </form>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+        <table class="w-full text-sm">
+            <thead class="bg-slate-800/50 text-slate-400 text-left"><tr><th class="px-4 py-2">Name</th><th class="px-4 py-2">Slug</th><th></th></tr></thead>
+            <tbody>
+            {% for cat in categories %}
+            <tr class="border-t border-slate-800">
+                <td class="px-4 py-3">{{ cat.icon }} {{ cat.name }}</td>
+                <td class="px-4 py-3 text-slate-400">{{ cat.slug }}</td>
+                <td class="px-4 py-3 text-right">
+                    <form method="post" class="inline">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="category_id" value="{{ cat.id }}"><button type="submit" class="text-red-400 text-xs">Delete</button></form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3" class="px-4 py-8 text-center text-slate-500">No categories. Add POS, Restaurant, etc.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

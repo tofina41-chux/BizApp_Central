@@ -1,0 +1,38 @@
+{% extends 'super_admin/base.html' %}
+
+{% block title %}Platform settings{% endblock %}
+{% block page_title %}Global platform settings{% endblock %}
+{% block page_subtitle %}Policies and defaults for all tenants{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl">
+    <form method="post" class="space-y-5 bg-slate-900 border border-slate-800 rounded-xl p-8">
+        {% csrf_token %}
+        <div>
+            <label class="block text-sm font-medium text-slate-300 mb-1">Platform name</label>
+            <input type="text" name="name" value="{{ platform.name }}"
+                   class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-300 mb-1">Support email</label>
+            <input type="email" name="support_email" value="{{ platform.support_email }}"
+                   class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-300 mb-1">Support phone</label>
+            <input type="text" name="support_phone" value="{{ platform.support_phone }}"
+                   class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-300 mb-1">Default commission (%)</label>
+            <input type="number" name="global_commission_default" step="0.01"
+                   value="{{ platform.global_commission_default }}"
+                   class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white">
+        </div>
+        <button type="submit"
+                class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium rounded-lg">
+            Save settings
+        </button>
+    </form>
+</div>
+{% endblock %}

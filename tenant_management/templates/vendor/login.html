@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Login — BizApp Central</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'ds.css' %}">
+</head>
+<body class="ds-page-glow flex flex-col items-center justify-center min-h-screen p-6">
+
+    <div class="w-full max-w-md ds-card p-10 shadow-2xl" style="box-shadow:0 0 60px rgba(0,212,232,0.06);">
+
+        <div class="text-center mb-8">
+            <span class="ds-badge mb-4 mx-auto" style="display:inline-flex;">Vendor Portal</span>
+            <h1 class="text-3xl font-black mt-4" style="color:var(--text-primary);">
+                Vendor <span style="color:var(--cyan);">Sign In</span>
+            </h1>
+            <p class="text-sm mt-1" style="color:var(--text-secondary);">Access your business dashboard</p>
+        </div>
+
+        {% if form.errors %}
+        <div class="mb-5 px-4 py-3 rounded-xl text-sm" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;">
+            Invalid username or password.
+        </div>
+        {% endif %}
+
+        <form method="post" class="space-y-5">
+            {% csrf_token %}
+            <div>
+                <label class="ds-label">Username</label>
+                <input type="text" name="username" autofocus required placeholder="your_username"
+                    class="ds-input">
+            </div>
+            <div>
+                <label class="ds-label">Password</label>
+                <input type="password" name="password" required placeholder="••••••••••"
+                    class="ds-input">
+            </div>
+            <button type="submit" class="ds-btn-cyan mt-2">Enter Vendor Dashboard</button>
+        </form>
+
+        <p class="text-center text-xs mt-8" style="color:var(--text-muted);">
+            New here?
+            <a href="{% url 'vendor:signup' %}" style="color:var(--cyan);" class="font-bold hover:underline">Apply to become a vendor</a>
+        </p>
+    </div>
+
+    <a href="{% url 'marketplace:home' %}" class="mt-6 text-xs hover:underline" style="color:var(--text-muted);">
+        ← Back to Marketplace
+    </a>
+</body>
+</html>

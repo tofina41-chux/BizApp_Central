@@ -1,0 +1,51 @@
+{% extends 'vendor/base.html' %}
+{% block page_title %}Customers{% endblock %}
+{% block content %}
+<div style="margin-bottom:1.75rem;">
+    <h1 style="font-size:1.4rem; font-weight:900;">Customers</h1>
+    <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">People who purchased your apps — {{ purchases|length }} record{{ purchases|length|pluralize }}</p>
+</div>
+
+<div style="background:var(--bg-card); border:1px solid var(--border); border-radius:1rem; overflow:hidden;">
+    <table>
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>App Purchased</th>
+                <th>Status</th>
+                <th>Amount Paid</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in purchases %}
+            <tr>
+                <td>
+                    <p style="font-weight:700; color:var(--text-primary);">{{ p.customer.user.email }}</p>
+                    {% if p.customer.business_name %}<p style="font-size:0.75rem; color:var(--text-muted);">{{ p.customer.business_name }}</p>{% endif %}
+                </td>
+                <td>{{ p.customer.phone_number }}</td>
+                <td style="font-weight:600; color:var(--text-primary);">{{ p.app.name }}</td>
+                <td>
+                    <span style="padding:0.2rem 0.65rem; border-radius:999px; font-size:0.7rem; font-weight:700;
+                        {% if p.status == 'trial' %}background:rgba(0,212,232,0.12); color:var(--cyan); border:1px solid rgba(0,212,232,0.3);
+                        {% elif p.status == 'active' %}background:rgba(16,185,129,0.12); color:#10b981; border:1px solid rgba(16,185,129,0.3);
+                        {% else %}background:rgba(100,116,139,0.12); color:#94a3b8; border:1px solid rgba(100,116,139,0.3);{% endif %}">
+                        {{ p.get_status_display }}
+                    </span>
+                </td>
+                <td style="font-weight:600; color:var(--text-primary);">KES {{ p.vendor_earned }}</td>
+                <td style="color:var(--text-muted);">{{ p.created_at|date:"d M Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align:center; padding:3rem; color:var(--text-muted); font-style:italic;">
+                    No customers yet. Once someone purchases your app, they'll appear here.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

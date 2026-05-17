@@ -1,0 +1,99 @@
+{% extends 'tenant_admin/base.html' %}
+{% block page_title %}Publish a New App{% endblock %}
+{% block page_subtitle %}Add a software system directly to your marketplace{% endblock %}
+{% block content %}
+<div class="max-w-3xl">
+    <form method="post" class="space-y-8">
+        {% csrf_token %}
+        
+        <!-- General Info -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-800">
+                <h3 class="font-semibold">General Information</h3>
+            </div>
+            <div class="p-6 grid md:grid-cols-2 gap-6">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-400 mb-1">{{ form.name.label }}</label>
+                    {{ form.name }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">{{ form.category.label }}</label>
+                    {{ form.category }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">{{ form.version.label }}</label>
+                    {{ form.version }}
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-400 mb-1">{{ form.short_description.label }}</label>
+                    {{ form.short_description }}
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-400 mb-1">{{ form.full_description.label }}</label>
+                    {{ form.full_description }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing & Commission -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-800">
+                <h3 class="font-semibold">Pricing & Marketplace Commission</h3>
+            </div>
+            <div class="p-6">
+                <div class="bg-emerald-900/20 border border-emerald-800 rounded-xl p-4 mb-6 text-sm text-emerald-200">
+                    <p class="font-semibold mb-1">Platform Commission: {{ tenant.platform_commission }}%</p>
+                    <p>The marketplace adds this percentage to your price for consumers. Your specified price is what you will receive before platform fees.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-slate-400 mb-1">{{ form.pricing_model.label }}</label>
+                        {{ form.pricing_model }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-1">{{ form.monthly_price.label }} ({{ tenant.currency_symbol }})</label>
+                        {{ form.monthly_price }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-1">{{ form.one_time_price.label }} ({{ tenant.currency_symbol }})</label>
+                        {{ form.one_time_price }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Access & Links -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-800">
+                <h3 class="font-semibold">App Access & Links</h3>
+            </div>
+            <div class="p-6 grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">{{ form.app_type.label }}</label>
+                    {{ form.app_type }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">{{ form.web_app_url.label }}</label>
+                    {{ form.web_app_url }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">{{ form.download_url.label }}</label>
+                    {{ form.download_url }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">{{ form.demo_link.label }}</label>
+                    {{ form.demo_link }}
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-4">
+            <a href="{% url 'tenant_admin:apps' subdomain=subdomain %}" class="px-6 py-2.5 text-slate-400 font-medium hover:text-white">Cancel</a>
+            <button type="submit" class="px-8 py-2.5 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-500 shadow-lg shadow-emerald-900/20 transition-all">
+                Publish App
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

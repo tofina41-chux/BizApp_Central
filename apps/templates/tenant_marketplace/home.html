@@ -1,0 +1,25 @@
+{% extends 'tenant_marketplace/base.html' %}
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold text-slate-900 mb-2">{{ tenant.name }}</h1>
+    <p class="text-slate-600 mb-10">Business apps for {{ tenant.currency }} markets — commission {{ tenant.platform_commission }}%</p>
+    {% if featured_apps %}
+    <h2 class="text-lg font-semibold mb-4">Featured</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        {% for app in featured_apps %}
+        <a href="{% url 'tenant_marketplace:app_detail' subdomain=subdomain slug=app.slug %}" class="block bg-white border rounded-xl p-5 hover:shadow-md transition">
+            <span class="text-xs text-indigo-600 font-medium">{{ app.category.name }}</span>
+            <h3 class="font-bold mt-1">{{ app.name }}</h3>
+            <p class="text-sm text-slate-500 mt-2 line-clamp-2">{{ app.short_description }}</p>
+            <p class="mt-3 font-semibold">{{ app.customer_price }} {{ tenant.currency_symbol }}/mo</p>
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <div class="flex flex-wrap gap-2">
+        {% for cat in categories %}
+        <a href="{% url 'tenant_marketplace:apps_by_category' subdomain=subdomain category_slug=cat.slug %}" class="px-3 py-1 bg-white border rounded-full text-sm">{{ cat.icon }} {{ cat.name }}</a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

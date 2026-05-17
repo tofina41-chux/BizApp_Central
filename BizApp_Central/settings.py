@@ -19,8 +19,10 @@ INSTALLED_APPS = [
     'whitenoise.runserver_nostatic', # Static handling
     'django.contrib.staticfiles',
     
-    # BizApp Central Core
-    'apps.apps.AppsConfig', 
+    # BizApp Platform
+    'super_admin.apps.SuperAdminConfig',
+    'tenant_management.apps.TenantManagementConfig',
+    'apps.apps.AppsConfig',
     
     # Media & Storage
     'cloudinary',
@@ -83,3 +85,6 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGIN_URL = '/super-admin/login/'
+LOGIN_REDIRECT_URL = '/super-admin/'

@@ -1,0 +1,90 @@
+{% extends 'tenant_marketplace/base.html' %}
+{% block title %}Shop — {{ tenant.name }}{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="rounded-2xl p-8 mb-10 text-white" style="background: linear-gradient(135deg, {{ tenant.primary_color }}, #6366f1);">
+        <h1 class="text-3xl sm:text-4xl font-bold mb-2">Software for your business</h1>
+        <p class="text-white/90 mb-6">Subscribe to SaaS tools or buy desktop apps — prices in {{ tenant.currency_symbol }}</p>
+        <form method="get" class="max-w-xl flex gap-0">
+            <input type="hidden" name="view" value="{{ view_mode }}">
+            <input type="hidden" name="sort" value="{{ sort_by }}">
+            {% if current_category %}<input type="hidden" name="category" value="{{ current_category }}">{% endif %}
+            <input type="search" name="search" value="{{ search_query }}" placeholder="Search apps…"
+                   class="flex-1 px-4 py-3 rounded-l-xl text-slate-900 border-0">
+            <button type="submit" class="bg-white text-indigo-700 px-6 py-3 rounded-r-xl font-semibold hover:bg-slate-100">Search</button>
+        </form>
+    </div>
+
+    {% if featured_apps and not search_query and not current_category %}
+    <h2 class="text-lg font-semibold mb-4">Featured</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+        {% for app in featured_apps %}
+        {% include 'tenant_marketplace/_app_card.html' with grid=True %}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="flex flex-wrap gap-2 mb-6 overflow-x-auto pb-2">
+        <a href="?view={{ view_mode }}&sort={{ sort_by }}{% if search_query %}&search={{ search_query }}{% endif %}"
+           class="px-4 py-1.5 rounded-full text-sm {% if not current_category %}bg-indigo-600 text-white{% else %}bg-white border text-slate-600{% endif %}">All</a>
+        {% for cat in categories %}
+        <a href="?category={{ cat.slug }}&view={{ view_mode }}&sort={{ sort_by }}{% if search_query %}&search={{ search_query }}{% endif %}"
+           class="px-4 py-1.5 rounded-full text-sm whitespace-nowrap {% if current_category == cat.slug %}bg-indigo-600 text-white{% else %}bg-white border text-slate-600{% endif %}">
+            {{ cat.icon }} {{ cat.name }}
+        </a>
+        {% endfor %}
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <form method="get" class="flex items-center gap-2 text-sm">
+            <input type="hidden" name="view" value="{{ view_mode }}">
+            {% if current_category %}<input type="hidden" name="category" value="{{ current_category }}">{% endif %}
+            {% if search_query %}<input type="hidden" name="search" value="{{ search_query }}">{% endif %}
+            <label class="text-slate-500">Sort:</label>
+            <select name="sort" onchange="this.form.submit()" class="border rounded-lg px-3 py-1.5 bg-white">
+                <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest</option>
+                <option value="popular" {% if sort_by == 'popular' %}selected{% endif %}>Popular</option>
+                <option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: low to high</option>
+                <option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: high to low</option>
+                <option value="rating" {% if sort_by == 'rating' %}selected{% endif %}>Top rated</option>
+            </select>
+        </form>
+        <div class="flex gap-2">
+            <a href="?view=grid&sort={{ sort_by }}{% if current_category %}&category={{ current_category }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}"
+               class="px-3 py-1.5 rounded-lg text-sm {% if view_mode == 'grid' %}bg-indigo-600 text-white{% else %}bg-white border{% endif %}">▦ Grid</a>
+            <a href="?view=list&sort={{ sort_by }}{% if current_category %}&category={{ current_category }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}"
+               class="px-3 py-1.5 rounded-lg text-sm {% if view_mode == 'list' %}bg-indigo-600 text-white{% else %}bg-white border{% endif %}">☰ List</a>
+        </div>
+    </div>
+
+    {% if view_mode == 'list' %}
+    <div class="space-y-4">
+        {% for app in apps %}
+        {% include 'tenant_marketplace/_app_card.html' with grid=False %}
+        {% empty %}
+        <p class="text-center text-slate-500 py-16">No apps match your search.</p>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        {% for app in apps %}
+        {% include 'tenant_marketplace/_app_card.html' with grid=True %}
+        {% empty %}
+        <p class="text-center text-slate-500 py-16 col-span-full">No apps match your search.</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if apps.has_other_pages %}
+    <div class="flex justify-center gap-2 mt-10 text-sm">
+        {% if apps.has_previous %}
+        <a href="?page={{ apps.previous_page_number }}&view={{ view_mode }}&sort={{ sort_by }}{% if current_category %}&category={{ current_category }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}" class="px-4 py-2 border rounded-lg bg-white">Previous</a>
+        {% endif %}
+        <span class="px-4 py-2 text-slate-500">Page {{ apps.number }} of {{ apps.paginator.num_pages }}</span>
+        {% if apps.has_next %}
+        <a href="?page={{ apps.next_page_number }}&view={{ view_mode }}&sort={{ sort_by }}{% if current_category %}&category={{ current_category }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}" class="px-4 py-2 border rounded-lg bg-white">Next</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'tenant_marketplace/base.html' %}
+{% block title %}Become a vendor — {{ tenant.name }}{% endblock %}
+{% block content %}
+<div class="max-w-xl mx-auto px-4 py-12">
+    <h1 class="text-2xl font-bold mb-2">Sell on {{ tenant.name }}</h1>
+    <p class="text-slate-600 mb-8">Register your business. After approval you can list apps.</p>
+    <form method="post" class="bg-white border rounded-xl p-6 space-y-4">
+        {% csrf_token %}
+        {% for field in form %}
+        <div><label class="block text-sm font-medium mb-1">{{ field.label }}</label>{{ field }}{% if field.errors %}<p class="text-red-600 text-xs">{{ field.errors.0 }}</p>{% endif %}</div>
+        {% endfor %}
+        <button type="submit" class="w-full py-2.5 bg-indigo-600 text-white font-medium rounded-lg">Submit registration</button>
+    </form>
+</div>
+{% endblock %}

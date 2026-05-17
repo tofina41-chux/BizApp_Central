@@ -1,0 +1,29 @@
+{% extends 'super_admin/base.html' %}
+
+{% block title %}Reject application{% endblock %}
+{% block page_title %}Reject marketplace{% endblock %}
+{% block page_subtitle %}{{ signup.marketplace_name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-xl">
+    <form method="post" class="space-y-4 bg-slate-900 border border-slate-800 rounded-xl p-6">
+        {% csrf_token %}
+        <div>
+            <label class="block text-sm font-medium text-slate-300 mb-1">Rejection reason (optional)</label>
+            <textarea name="rejection_reason" rows="4"
+                      class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white text-sm"
+                      placeholder="Explain why this application was not approved…"></textarea>
+        </div>
+        <div class="flex gap-3">
+            <button type="submit"
+                    class="px-5 py-2.5 bg-red-700 hover:bg-red-600 text-white text-sm font-medium rounded-lg">
+                Confirm rejection
+            </button>
+            <a href="{% url 'super_admin:pending_approvals' %}"
+               class="px-5 py-2.5 border border-slate-700 text-slate-300 text-sm rounded-lg hover:bg-slate-800">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

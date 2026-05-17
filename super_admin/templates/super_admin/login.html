@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Login — BizApp Central</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'ds.css' %}">
+</head>
+<body class="ds-page-glow flex flex-col items-center justify-center min-h-screen p-6">
+
+    <!-- Login card -->
+    <div class="w-full max-w-md ds-card p-10 shadow-2xl" style="box-shadow: 0 0 60px rgba(0,212,232,0.06);">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <span class="ds-badge mb-5 mx-auto" style="display:inline-flex;">Secured Platform Admin</span>
+            <h1 class="text-3xl font-black mt-4" style="color:var(--text-primary);">
+                BizApp <span style="color:var(--cyan);">Central™</span>
+            </h1>
+            <p class="text-sm mt-1" style="color:var(--text-secondary);">Management &amp; Infrastructure Portal</p>
+        </div>
+
+        {% if form.errors %}
+        <div class="mb-5 px-4 py-3 rounded-xl text-sm" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;">
+            Invalid credentials. Please try again.
+        </div>
+        {% endif %}
+
+        <form method="post" class="space-y-5">
+            {% csrf_token %}
+            <div>
+                <label class="ds-label">System Account ID</label>
+                <input type="text" name="username" autofocus required placeholder="admin@bizapp.com"
+                    class="ds-input">
+            </div>
+            <div>
+                <label class="ds-label">Authorization Token / PW</label>
+                <input type="password" name="password" required placeholder="••••••••••"
+                    class="ds-input">
+            </div>
+
+            <div class="flex items-center justify-between text-sm pt-1">
+                <label class="flex items-center gap-2 cursor-pointer" style="color:var(--text-secondary);">
+                    <input type="checkbox" name="remember" style="accent-color:var(--cyan);width:1rem;height:1rem;">
+                    Stay authenticated
+                </label>
+                <a href="{% url 'marketplace:home' %}" style="color:var(--cyan);" class="hover:underline text-xs">Recovery options?</a>
+            </div>
+
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit" class="ds-btn-cyan mt-2">Enter Platform Dashboard</button>
+        </form>
+
+        <p class="text-center text-xs mt-8" style="color:var(--text-muted);">
+            &copy; 2026 BizApp Central &middot; Internal Access Only
+        </p>
+    </div>
+
+    <a href="{% url 'marketplace:home' %}" class="mt-6 text-xs hover:underline" style="color:var(--text-muted);">
+        ← Back to Platform Site
+    </a>
+</body>
+</html>

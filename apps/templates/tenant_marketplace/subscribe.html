@@ -1,0 +1,16 @@
+{% extends 'tenant_marketplace/base.html' %}
+{% block title %}Subscribe — {{ app.name }}{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto px-4 py-10">
+    <h1 class="text-2xl font-bold mb-2">Subscribe to {{ app.name }}</h1>
+    <p class="text-slate-600 mb-6">{{ app.customer_monthly_price|floatformat:0 }} {{ tenant.currency_symbol }}/month (incl. platform fee)</p>
+    <form method="post" class="bg-white border rounded-xl p-6 space-y-4">
+        {% csrf_token %}
+        <select name="payment_method" class="w-full border rounded-lg px-3 py-2">
+            <option value="mpesa">M-Pesa</option>
+            <option value="card">Card</option>
+        </select>
+        <button type="submit" class="w-full py-3 bg-indigo-600 text-white font-medium rounded-xl">Confirm subscription</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'super_admin/base.html' %}
+{% block page_title %}Platform Settings{% endblock %}
+{% block content %}
+<div class="max-w-2xl">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+        <div class="px-8 py-6 border-b border-slate-800">
+            <h3 class="text-xl font-bold text-white">Global Configuration</h3>
+            <p class="text-slate-400 text-sm mt-1">Configure platform-wide settings and defaults.</p>
+        </div>
+        <div class="p-8">
+            <form method="post" class="space-y-8">
+                {% csrf_token %}
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-3">Global Commission (%)</label>
+                        <div class="relative">
+                            <input type="number" name="commission" value="{{ platform.global_commission_default }}" 
+                                   class="w-full bg-slate-950 border border-slate-700 rounded-2xl px-6 py-4 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none"
+                                   step="0.01" min="0" max="100">
+                            <span class="absolute right-6 top-1/2 -translate-y-1/2 text-slate-500 font-bold">%</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                            This percentage is added to the vendor's price. <br>
+                            Example: 20% means a KES 1,000 app will be sold for KES 1,200.
+                        </p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-3">Support Email</label>
+                            <input type="email" value="{{ platform.support_email }}" disabled
+                                   class="w-full bg-slate-900 border border-slate-800 rounded-2xl px-6 py-4 text-slate-500 cursor-not-allowed">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-3">Support Phone</label>
+                            <input type="text" value="{{ platform.support_phone }}" disabled
+                                   class="w-full bg-slate-900 border border-slate-800 rounded-2xl px-6 py-4 text-slate-500 cursor-not-allowed">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-8 border-t border-slate-800 flex justify-end">
+                    <button type="submit" class="px-10 py-4 bg-indigo-600 text-white font-bold rounded-2xl hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-900/40">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

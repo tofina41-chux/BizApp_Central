@@ -1,0 +1,107 @@
+{% extends 'tenant_marketplace/base.html' %}
+{% block title %}List an app — {{ vendor.business_name }}{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-12">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-slate-900">List a new app</h1>
+        <p class="text-slate-600 mt-2">Submit your business system to the {{ tenant.name }} marketplace.</p>
+    </div>
+
+    <form method="post" class="space-y-8">
+        {% csrf_token %}
+        
+        <!-- General Info -->
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+            <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
+                <h3 class="font-semibold text-slate-800">General Information</h3>
+            </div>
+            <div class="p-6 grid md:grid-cols-2 gap-6">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ form.name.label }}</label>
+                    {{ form.name }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ form.category.label }}</label>
+                    {{ form.category }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ form.version.label }}</label>
+                    {{ form.version }}
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ form.short_description.label }}</label>
+                    {{ form.short_description }}
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ form.full_description.label }}</label>
+                    {{ form.full_description }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing & Commission -->
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+            <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
+                <h3 class="font-semibold text-slate-800">Pricing & Marketplace Commission</h3>
+            </div>
+            <div class="p-6">
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 mb-6 text-sm text-indigo-800">
+                    <p class="font-semibold mb-1">Platform Commission: {{ tenant.platform_commission }}%</p>
+                    <p>The marketplace adds this percentage to your price. For example, if you set 1,000 KES, the customer will pay {{ 1000|add:tenant.platform_commission }} KES (approx), and you will receive exactly 1,000 KES upon sale.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-slate-700 mb-1">{{ form.pricing_model.label }}</label>
+                        {{ form.pricing_model }}
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">{{ form.monthly_price.label }} ({{ tenant.currency_symbol }})</label>
+                        {{ form.monthly_price }}
+                        <p class="text-xs text-slate-500 mt-1">{{ form.monthly_price.help_text }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">{{ form.one_time_price.label }} ({{ tenant.currency_symbol }})</label>
+                        {{ form.one_time_price }}
+                        <p class="text-xs text-slate-500 mt-1">{{ form.one_time_price.help_text }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Access & Links -->
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+            <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
+                <h3 class="font-semibold text-slate-800">App Access & Links</h3>
+            </div>
+            <div class="p-6 grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ form.app_type.label }}</label>
+                    {{ form.app_type }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ form.web_app_url.label }}</label>
+                    {{ form.web_app_url }}
+                    <p class="text-xs text-slate-500 mt-1">{{ form.web_app_url.help_text }}</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ form.download_url.label }}</label>
+                    {{ form.download_url }}
+                    <p class="text-xs text-slate-500 mt-1">{{ form.download_url.help_text }}</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">{{ form.demo_link.label }}</label>
+                    {{ form.demo_link }}
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-4">
+            <a href="{% url 'tenant_marketplace:home' subdomain=subdomain %}" class="px-6 py-2.5 text-slate-600 font-medium">Cancel</a>
+            <button type="submit" class="px-8 py-2.5 bg-indigo-600 text-white font-medium rounded-xl hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition-all">
+                Publish for Review
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'vendor/base.html' %}
+{% block page_title %}Submit New App{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:1.5rem; padding:2.5rem;">
+        <div style="margin-bottom:2rem;">
+            <h1 style="font-size:1.5rem; font-weight:900; color:var(--text-primary);">Submit New Software</h1>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">Provide the details of your app. It will be reviewed by our team.</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:2rem;">
+            {% csrf_token %}
+            
+            {% if form.errors %}
+            <div style="padding:1rem 1.25rem; border-radius:0.75rem; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3);">
+                <p style="font-size:0.8rem; font-weight:700; color:#ef4444; margin-bottom:0.5rem;">Please correct the following errors:</p>
+                <ul style="font-size:0.75rem; color:#f87171; list-style:disc; padding-left:1.25rem;">
+                    {% for field, errors in form.errors.items %}
+                        {% for error in errors %}
+                            <li>{{ field|title }}: {{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+                <div style="grid-column:span 2;">
+                    <label style="display:block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:0.5rem;">App Name</label>
+                    {{ form.name }}
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:0.5rem;">Category</label>
+                    {{ form.category }}
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:0.5rem;">App Type</label>
+                    {{ form.app_type }}
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+                <div>
+                    <label style="display:block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:0.5rem;">Your Price (KES)</label>
+                    {{ form.vendor_price }}
+                    <p style="font-size:0.65rem; color:var(--text-muted); margin-top:0.3rem;">{{ commission|floatformat:0 }}% platform commission deducted from your earnings.</p>
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:0.5rem;">Trial (Days)</label>
+                    {{ form.trial_days }}
+                </div>
+            </div>
+
+            <div>
+                <label style="display:block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:0.5rem;">Short Description</label>
+                {{ form.short_description }}
+            </div>
+
+            <div>
+                <label style="display:block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:0.5rem;">Full Description</label>
+                {{ form.full_description }}
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+                <div>
+                    <label style="display:block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:0.5rem;">Web App URL (SaaS)</label>
+                    {{ form.web_app_url }}
+                </div>
+                <div>
+                    <label style="display:block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:0.5rem;">Download Link</label>
+                    {{ form.download_url }}
+                </div>
+            </div>
+
+            <div>
+                <label style="display:block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:0.5rem;">App Logo</label>
+                {{ form.logo }}
+            </div>
+
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+                {{ form.has_free_trial }}
+                <label for="{{ form.has_free_trial.id_for_label }}" style="font-size:0.85rem; font-weight:600; color:var(--text-primary);">Offer Free Trial</label>
+            </div>
+
+            <button type="submit" class="ds-btn-cyan" style="width:100%; padding:0.85rem; font-size:0.9rem;">
+                Submit for Approval
+            </button>
+        </form>
+    </div>
+</div>
+
+<style>
+    input[type="text"], input[type="number"], input[type="url"], select, textarea {
+        width:100%; background:var(--bg-page); border:1px solid var(--border);
+        border-radius:0.75rem; padding:0.7rem 1rem; color:var(--text-primary);
+        transition:border-color 0.2s; font-size:0.875rem;
+    }
+    input[type="checkbox"] { width:1.25rem; height:1.25rem; accent-color:var(--cyan); }
+    input:focus, select:focus, textarea:focus {
+        border-color:var(--cyan); outline:none; box-shadow:0 0 0 1px var(--cyan);
+    }
+    input[type="file"] { font-size:0.85rem; color:var(--text-secondary); }
+</style>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'apps/base.html' %}
+{% block title %}Create Account — BizApp Central{% endblock %}
+{% block content %}
+<div style="min-height:80vh; display:flex; align-items:center; justify-content:center; padding:2rem;">
+<div style="width:100%; max-width:440px;">
+
+    <div style="text-align:center; margin-bottom:2rem;">
+        <span class="ds-badge" style="display:inline-flex; margin-bottom:1rem;">Customer Account</span>
+        <h1 style="font-size:1.75rem; font-weight:900; color:var(--heading);">Create your account</h1>
+        <p style="font-size:0.875rem; color:var(--subheading); margin-top:0.35rem;">Sign up to purchase and access software</p>
+    </div>
+
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:1.25rem; padding:2rem;">
+        {% if messages %}
+        {% for message in messages %}
+        <div style="margin-bottom:1rem; padding:0.75rem 1rem; border-radius:0.6rem; font-size:0.875rem; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); color:#fca5a5;">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="post" style="display:flex; flex-direction:column; gap:1.1rem;">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <div>
+                <label class="ds-label">Email Address</label>
+                <input type="email" name="email" required placeholder="you@example.com" class="ds-input">
+            </div>
+            <div>
+                <label class="ds-label">Password</label>
+                <input type="password" name="password" required placeholder="••••••••" class="ds-input">
+            </div>
+            <div>
+                <label class="ds-label">Phone Number</label>
+                <input type="tel" name="phone_number" required placeholder="+254700000000" class="ds-input">
+            </div>
+            <div>
+                <label class="ds-label">Business Name <span style="color:var(--text-muted); font-weight:400;">(optional)</span></label>
+                <input type="text" name="business_name" placeholder="Your business name" class="ds-input">
+            </div>
+            <button type="submit" class="ds-btn-cyan" style="margin-top:0.5rem;">Create Account</button>
+        </form>
+
+        <p style="text-align:center; font-size:0.8rem; color:var(--text-muted); margin-top:1.25rem;">
+            Already have an account?
+            <a href="{% url 'marketplace:customer_login' %}{% if next %}?next={{ next }}{% endif %}" style="color:var(--cyan); font-weight:600;">Sign in</a>
+        </p>
+    </div>
+</div>
+</div>
+{% endblock %}

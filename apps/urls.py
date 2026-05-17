@@ -1,13 +1,17 @@
 from django.urls import path
 from . import views
 
-app_name = 'apps'
+app_name = 'marketplace'
 
 urlpatterns = [
     path('', views.home, name='home'),
     path('apps/', views.app_list, name='app_list'),
-    path('apps/category/<slug:category_slug>/', views.app_list, name='apps_by_category'),
     path('app/<slug:slug>/', views.app_detail, name='app_detail'),
-    path('about/', views.about, name='about'),
-    path('contact/', views.contact, name='contact'),
+    # Customer auth
+    path('signup/', views.customer_signup, name='customer_signup'),
+    path('login/', views.customer_login, name='customer_login'),
+    path('logout/', views.customer_logout, name='customer_logout'),
+    # Customer portal
+    path('my-purchases/', views.my_purchases, name='my_purchases'),
+    path('checkout/<slug:slug>/', views.checkout, name='checkout'),
 ]

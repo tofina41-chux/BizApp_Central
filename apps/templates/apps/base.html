@@ -3,55 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}BizApp Central{% endblock %}</title>
-    <!-- Tailwind CSS CDN -->
+    <title>{% block title %}BizApp Central — Business Software Marketplace{% endblock %}</title>
+    <!-- Apply saved theme before paint to avoid flash -->
+    <script>if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light');</script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-</head>
-<body class="bg-slate-50 text-slate-900 flex flex-col min-h-screen">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'ds.css' %}">
+    <style>
+        body { background:var(--bg-page); color:var(--text-primary); display:flex; flex-direction:column; min-height:100vh; }
 
-    <!-- Navigation -->
-    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-xs">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <a href="{% url 'apps:home' %}" class="text-xl font-bold tracking-tight text-indigo-600">
-                        BizApp<span class="text-slate-700">Central</span>
-                    </a>
-                </div>
-                <div class="flex items-center space-x-6 text-sm font-medium text-slate-600">
-                    <a href="{% url 'apps:app_list' %}" class="hover:text-indigo-600 transition">Browse Apps</a>
-                    <a href="{% url 'apps:about' %}" class="hover:text-indigo-600 transition">About</a>
-                    <a href="{% url 'apps:contact' %}" class="hover:text-indigo-600 transition">Contact</a>
-                </div>
+        /* Navbar */
+        .mp-nav {
+            background: rgba(13,21,38,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 50;
+        }
+        .mp-nav-inner {
+            max-width: 1280px; margin: 0 auto; padding: 0 1.5rem;
+            height: 60px; display: flex; align-items: center; justify-content: space-between;
+        }
+        .mp-logo { font-size: 1.25rem; font-weight: 900; color: var(--text-primary); text-decoration: none; }
+        .mp-logo span { color: var(--cyan); }
+        .mp-nav-links { display: flex; gap: 2rem; }
+        .mp-nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; transition: color 0.15s; }
+        .mp-nav-links a:hover { color: var(--cyan); }
+        .mp-btn-outline {
+            font-size: 0.8rem; font-weight: 600; padding: 0.4rem 1rem;
+            border: 1.5px solid var(--border); border-radius: 0.5rem;
+            color: var(--text-secondary); text-decoration: none; transition: border-color 0.15s, color 0.15s;
+        }
+        .mp-btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+        .mp-btn-cyan {
+            font-size: 0.8rem; font-weight: 700; padding: 0.45rem 1.1rem;
+            background: var(--cyan); color: var(--text-dark); border-radius: 0.5rem;
+            text-decoration: none; transition: background 0.15s;
+        }
+        .mp-btn-cyan:hover { background: var(--cyan-hover); }
+
+        /* App card */
+        .app-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .app-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+
+        /* Primary button (used in content areas) */
+        .btn-primary {
+            display: inline-block;
+            background: var(--cyan); color: var(--text-dark);
+            font-weight: 700; padding: 0.65rem 1.5rem;
+            border-radius: 0.6rem; text-decoration: none;
+            transition: background 0.15s;
+        }
+        .btn-primary:hover { background: var(--cyan-hover); }
+
+        /* Footer */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <nav class="mp-nav">
+        <div class="mp-nav-inner">
+            <a href="{% url 'marketplace:home' %}" class="mp-logo">
+                BizApp<span>Central</span>
+            </a>
+            <div class="mp-nav-links hidden md:flex">
+                <a href="{% url 'marketplace:home' %}">Home</a>
+                <a href="{% url 'marketplace:app_list' %}">Browse Apps</a>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+                <!-- Theme toggle -->
+                <button class="theme-toggle" id="themeToggle" title="Toggle light/dark mode" aria-label="Toggle theme"></button>
+                {% if user.is_authenticated and user.customer_profile %}
+                    <a href="{% url 'marketplace:my_purchases' %}" class="mp-btn-outline">My Purchases</a>
+                    <a href="{% url 'marketplace:customer_logout' %}" style="font-size:0.8rem; color:var(--text-muted); text-decoration:none;">Sign out</a>
+                {% elif user.is_authenticated and user.vendor_profile %}
+                    <a href="{% url 'vendor:dashboard' %}" class="mp-btn-outline">Vendor Dashboard</a>
+                    <a href="{% url 'vendor:logout' %}" style="font-size:0.8rem; color:var(--text-muted); text-decoration:none;">Sign out</a>
+                {% elif user.is_authenticated %}
+                    <a href="{% url 'vendor:dashboard' %}" class="mp-btn-cyan">Vendor Dashboard</a>
+                    <a href="{% url 'marketplace:customer_logout' %}" style="font-size:0.8rem; color:var(--text-muted); text-decoration:none;">Sign out</a>
+                {% else %}
+                    <a href="{% url 'marketplace:customer_login' %}" class="mp-btn-outline">Sign in</a>
+                    <a href="{% url 'vendor:signup' %}" class="mp-btn-cyan">Become a Vendor</a>
+                {% endif %}
             </div>
         </div>
     </nav>
 
-    <!-- Global Messages Notification Banner -->
     {% if messages %}
-    <div class="max-w-6xl mx-auto px-4 mt-4 w-full">
+    <div style="max-width:1280px; margin:1.5rem auto 0; padding:0 1.5rem; width:100%;">
         {% for message in messages %}
-        <div class="p-4 rounded-lg text-sm bg-emerald-50 border border-emerald-200 text-emerald-800">
+        <div style="padding:0.75rem 1rem; border-radius:0.6rem; font-size:0.875rem; margin-bottom:0.5rem;
+            {% if message.tags == 'success' %}background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#6ee7b7;
+            {% else %}background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:#fcd34d;{% endif %}">
             {{ message }}
         </div>
         {% endfor %}
     </div>
     {% endif %}
 
-    <!-- Main Content Body Area -->
-    <main class="flex-grow">
+    <main style="flex:1;">
         {% block content %}{% endblock %}
     </main>
 
-    <!-- Footer with Phase 1 Constraint Clear Warning -->
-    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-8 mt-12 text-xs">
-        <div class="max-w-6xl mx-auto px-4 text-center space-y-3">
-            <p class="font-medium text-slate-300">&copy; 2026 BizApp Central. Localized Digital Tools for Scale.</p>
-            <p class="text-slate-500 max-w-md mx-auto">
-                <span class="text-amber-500 font-semibold">MVP Notice:</span> Customer accounts, direct shopping carts, and automated payment integrations are currently disabled for Phase 1 optimization.
-            </p>
+    <footer style="padding:3rem 0 1.5rem;">
+        <div style="max-width:1280px; margin:0 auto; padding:0 1.5rem; display:grid; grid-template-columns:repeat(3,1fr); gap:2rem;">
+            <div>
+                <p class="mp-logo" style="font-size:1.1rem; margin-bottom:0.75rem;">BizApp<span style="color:var(--cyan);">Central</span></p>
+                <p style="font-size:0.8rem; line-height:1.6; color:var(--text-muted);">The #1 marketplace for business software in Africa. SaaS, Desktop, and Mobile apps for every industry.</p>
+            </div>
+            <div>
+                <p style="font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-secondary); margin-bottom:0.75rem;">Marketplace</p>
+                <ul style="font-size:0.85rem; display:flex; flex-direction:column; gap:0.5rem;">
+                    <li><a href="{% url 'marketplace:app_list' %}" style="color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text-muted)'">All Apps</a></li>
+                    <li><a href="{% url 'marketplace:home' %}" style="color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text-muted)'">Featured</a></li>
+                </ul>
+            </div>
+            <div>
+                <p style="font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-secondary); margin-bottom:0.75rem;">Vendors</p>
+                <ul style="font-size:0.85rem; display:flex; flex-direction:column; gap:0.5rem;">
+                    <li><a href="{% url 'vendor:signup' %}" style="color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text-muted)'">Sell on BizApp</a></li>
+                    <li><a href="{% url 'vendor:login' %}" style="color:var(--text-muted); text-decoration:none;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text-muted)'">Vendor Portal</a></li>
+                </ul>
+            </div>
+        </div>
+        <div style="max-width:1280px; margin:2rem auto 0; padding:1.5rem 1.5rem 0; border-top:1px solid var(--border); text-align:center; font-size:0.75rem; color:var(--text-muted);">
+            &copy; 2026 BizApp Central. All rights reserved.
         </div>
     </footer>
-
+    <script>
+        const btn = document.getElementById('themeToggle');
+        btn.addEventListener('click', () => {
+            const isLight = document.documentElement.classList.toggle('light');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        });
+    </script>
 </body>
 </html>

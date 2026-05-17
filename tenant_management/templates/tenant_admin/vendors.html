@@ -1,0 +1,36 @@
+{% extends 'tenant_admin/base.html' %}
+{% block page_title %}Vendors{% endblock %}
+{% block content %}
+<div class="flex gap-2 mb-4 text-sm">
+    <a href="?status=all" class="px-3 py-1 rounded {% if status == 'all' %}bg-emerald-600 text-white{% else %}bg-slate-800 text-slate-400{% endif %}">All</a>
+    <a href="?status=pending" class="px-3 py-1 rounded {% if status == 'pending' %}bg-amber-600 text-white{% else %}bg-slate-800 text-slate-400{% endif %}">Pending</a>
+    <a href="?status=approved" class="px-3 py-1 rounded {% if status == 'approved' %}bg-emerald-600 text-white{% else %}bg-slate-800 text-slate-400{% endif %}">Approved</a>
+</div>
+<div class="space-y-3">
+{% for v in vendors %}
+<div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col sm:flex-row sm:justify-between gap-4">
+    <div>
+        <h3 class="font-semibold text-white">{{ v.business_name }}</h3>
+        <p class="text-sm text-slate-400">{{ v.email }} · {{ v.phone_number }}</p>
+        {% if v.is_approved %}
+        <p class="text-xs text-emerald-400 mt-2">
+            <a href="{% url 'tenant_marketplace:vendor_add_app' subdomain=subdomain vendor_id=v.id %}" class="bg-indigo-900/40 text-indigo-300 px-2 py-1 rounded border border-indigo-700/50 hover:bg-indigo-800 transition-colors">
+                + Add App for this Vendor
+            </a>
+        </p>
+        {% endif %}
+    </div>
+    {% if not v.is_approved %}
+    <div class="flex gap-2">
+        <form method="post">{% csrf_token %}<input type="hidden" name="vendor_id" value="{{ v.id }}"><input type="hidden" name="action" value="approve"><button class="px-3 py-1.5 bg-emerald-600 text-white text-sm rounded-lg">Approve</button></form>
+        <form method="post">{% csrf_token %}<input type="hidden" name="vendor_id" value="{{ v.id }}"><input type="hidden" name="action" value="reject"><button class="px-3 py-1.5 bg-red-900/60 text-red-200 text-sm rounded-lg border border-red-800">Reject</button></form>
+    </div>
+    {% else %}
+    <span class="text-emerald-400 text-sm self-center">Approved</span>
+    {% endif %}
+</div>
+{% empty %}
+<p class="text-slate-500">No vendors. Share the <a href="{% url 'tenant_marketplace:vendor_register' subdomain=subdomain %}" class="text-emerald-400">registration page</a>.</p>
+{% endfor %}
+</div>
+{% endblock %}

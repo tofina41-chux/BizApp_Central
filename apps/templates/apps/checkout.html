@@ -1,0 +1,50 @@
+{% extends 'apps/base.html' %}
+{% block title %}Checkout — {{ app.name }}{% endblock %}
+{% block content %}
+<div style="min-height:80vh; display:flex; align-items:center; justify-content:center; padding:2rem;">
+<div style="width:100%; max-width:480px;">
+
+    <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:1.25rem; overflow:hidden;">
+        <!-- App summary -->
+        <div style="padding:1.5rem; border-bottom:1px solid var(--border); display:flex; gap:1rem; align-items:center;">
+            <div style="width:52px; height:52px; background:var(--bg-card-2); border-radius:0.75rem; display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0;">
+                {{ app.app_type_icon }}
+            </div>
+            <div>
+                <h2 style="font-size:1.1rem; font-weight:800; color:var(--heading);">{{ app.name }}</h2>
+                <p style="font-size:0.8rem; color:var(--text-muted);">by {{ app.vendor.business_name }}</p>
+            </div>
+        </div>
+
+        <!-- Price breakdown -->
+        <div style="padding:1.5rem; border-bottom:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.6rem; font-size:0.875rem; color:var(--text-secondary);">
+                <span>Software price</span><span>KES {{ app.vendor_price }}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding-top:0.75rem; border-top:1px solid var(--border); font-weight:800; color:var(--heading);">
+                <span>Total</span><span style="color:var(--cyan);">KES {{ app.vendor_price }}</span>
+            </div>
+            {% if app.has_free_trial %}
+            <p style="margin-top:0.75rem; font-size:0.78rem; color:var(--green); text-align:center;">
+                ✓ Starts with a {{ app.trial_days }}-day free trial — no payment needed today
+            </p>
+            {% endif %}
+        </div>
+
+        <!-- Confirm -->
+        <div style="padding:1.5rem;">
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">
+                Signed in as <strong style="color:var(--text-primary);">{{ request.user.email }}</strong>
+            </p>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="ds-btn-cyan">
+                    {% if app.has_free_trial %}Start Free Trial{% else %}Confirm Purchase{% endif %}
+                </button>
+            </form>
+            <a href="{% url 'marketplace:app_detail' app.slug %}" style="display:block; text-align:center; margin-top:0.75rem; font-size:0.8rem; color:var(--text-muted); text-decoration:none;">← Back to app</a>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}
