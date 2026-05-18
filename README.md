@@ -56,6 +56,8 @@ We are building the go-to destination for business software discovery. Starting 
 
 ##  Project Structure
 
+```
+
 BizApp_Central/
 ├── manage.py
 ├── requirements.txt
@@ -74,6 +76,7 @@ BizApp_Central/
 ├── media/ # Uploaded screenshots
 └── README.md # This file
 
+```
 
 ---
 
@@ -193,13 +196,17 @@ Clear pricing: Every app shows monthly price in KES. No "contact us" hidden pric
 Trust signals: Vendor name and email visible. Screenshots required.
 
 ### Initial Categories (Pre-loaded)
-|Category |	Slug |	Icon	| Description |
-|Point of Sale |	pos	|	POS systems for retail, restaurants, and more |
-|Restaurant	| restaurant	|	Booking, digital menus, table management |
-|Inventory	| inventory	|	Stock tracking, purchase orders, suppliers |
-|Booking	| booking	|	Appointments, reservations, scheduling |
-|Accounting	| accounting	|	Invoicing, expenses, financial reports |
-|CRM	| crm	 |	Customer management, leads, sales tracking | 
+```
+|Category      |	Slug       | Description |
+---------------+-------------+---------------
+|Point of Sale |	pos	       |	POS systems for retail, restaurants, and more |
+|Restaurant  	 | restaurant	 |	Booking, digital menus, table management      |
+|Inventory	   | inventory	 |	Stock tracking, purchase orders, suppliers    |
+|Booking	     | booking	   |	Appointments, reservations, scheduling        |
+|Accounting	   | accounting	 |	Invoicing, expenses, financial reports        |
+|CRM	         | crm	       |	Customer management, leads, sales tracking    | 
+
+```
 
 ### Deployment (Render.com Free Tier)
 Push your code to GitHub
